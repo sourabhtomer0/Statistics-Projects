@@ -1,0 +1,26 @@
+##Setup of matrices
+a=matrix(0,3,3)
+z=matrix(0,3,3)
+a[1,]=c(.05,.05,.1)
+a[2,]=c(.05,.1,.35)
+a[3,]=c(0,.2,.1)
+
+##calculating mean
+mux=(7*.2)+(9*.5)+(10*.3)
+muy=7*.1+9*.35+10*.55
+x=c(7,9,10)
+y=c(7,9,10)
+
+##Loop for the covariance calculations
+for (i in 1:3){
+for (j in 1:3){
+z[i,j]=(x[i]-mux)*(y[j]-muy)*a[i,j]
+}}
+cov.xy=sum(z)
+
+##Setup for the correlation (rho) calculations
+ex2=(49*.2)+(81*.5)+(100*.3)
+ey2=(49*.1)+(81*.35)+(100*.55)
+sdx=sqrt(ex2-mux^2)
+sdy=sqrt(ey2-muy^2)
+rho.xy = cov.xy/(sdx*sdy)
