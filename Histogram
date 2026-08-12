@@ -1,0 +1,14 @@
+##Importing sample data in R
+data1=read.table("datax")
+data1=c(unlist(datax))
+
+##creating a histogram with median and mean lines
+br=seq(0,2.7,.1)
+hist(data1,prob=T,main="x", breaks=br)
+v=mean(data1)
+v2=median(data1)
+abline(v=v,col="red")
+abline(v=v2,col="blue")
+
+
+
