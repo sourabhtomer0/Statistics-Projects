@@ -1,0 +1,8 @@
+##generated 100,000 samples from the  𝑡-distribution using normal and chi-squared samples.
+
+n=100000
+yy=rep(0,100000)
+for (i in 1:n){
+yy[i]=(gamma((i+1)/2))*((1+((mysample[i])^2)/i)^(-(i+1)/2))/((sqrt(i*pi)*gamma(i/2)))
+    }
+hist(yy,prob=T)
