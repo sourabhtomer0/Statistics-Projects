@@ -1,0 +1,9 @@
+X=80
+mu=75
+sigma=27
+sigmasq=27^2
+n=36
+
+calc=(X-mu)/(sigma/sqrt(n))
+calc2=1-pnorm(calc)
+p1.a=round(calc2,digits=2)
