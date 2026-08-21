@@ -1,0 +1,41 @@
+#Part of Monte-Carlo Markov-Chain Algorithms
+reps = 10
+longtime = 10
+
+# Arbitrarily initialize a proposal vector y
+y = c(0,0)
+
+# Set up a two-column matrix to store the output
+# One two-dimensional point in each row
+mysample = matrix(0,reps,2)
+
+# Start a loop to generate each value
+for(i in 1:reps){
+
+    # Start a chain at an arbitrary two-dimensional x (x[1] must be between 0 and 1)
+    x = c(0.5,1)
+
+    # Loop to move forward
+    for(j in 1:longtime){
+
+        # propose y1 from the unif(0,1) distribution
+        y[1] =   runif(1)                   # <- finish code here
+
+        # propose y2 from the exp(rate=1) distribution
+        y[2] =      exp(-1)                # <- finish code here (If you need more lines add more lines!)
+
+        # Compute the acceptance ratio
+        ratio =    exp(-y[1]*y[2]+x[1]*x[2])                 # <- finish code here (Hint: This is in a previous cell!)
+
+        # Get a unif(0,1) from the RNG
+        u =    runif(1)                      # <- finish code here
+
+        if(u <= ratio){
+            x = y                 # This is the case where x is updated to y. If this is
+        }                         # not going to happen, we do nothing because we are keeping x = x.
+
+    }
+
+# Store value for one run after a long time for the ith chain
+mysample[i,] = x   
+}
