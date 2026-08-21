@@ -1,0 +1,30 @@
+times.A = c(44.84, 44.17, 38.2, 45.2, 38.83, 
+            47.38, 42.36, 38.1, 36.51, 35.1, 
+            35.52, 33.43, 44.86, 43.49, 39.05)
+
+
+times.B = c(35.22, 45.46, 34.32, 51.75, 39, 52.07, 
+            39.52, 36.17, 42.15, 42.16, 31.92, 48.32,
+            35.28, 44.01, 44.97, 42.83, 41.29, 43.19
+)
+#given completion times.
+
+
+#finding CI using chi-squared functions
+sqrt(14*var(times.A)/qchisq(.975,15))
+sqrt(14*var(times.A)/qchisq(.025,15))
+lower = round(sqrt(14*var(times.A)/qchisq(.975,14)),digits=2)
+upper =round(sqrt(14*var(times.A)/qchisq(.025,14)),digits=2)
+
+
+
+
+# finding lower and upper bound of CI using quantile functions
+s1=var(times.A)
+s2=var(times.B)
+
+qf(.975,17,14)*s1/s2
+qf(.025,17,14)*s1/s2
+
+lower = round(s1/(s2*qf(.975,14,17)),digits=2)
+upper = round(s1/(s2*qf(.025,14,17)),digits=2)
